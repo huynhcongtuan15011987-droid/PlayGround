@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#5a1a2a">
+  <meta name="description" content="Xúc Xắc Yêu Thương — board game xúc xắc dành cho hai người, nơi mỗi ô là một thử thách ngọt ngào dành cho đối phương hoặc chính mình.">
+  <title>Xúc Xắc Yêu Thương — Board game cho hai người</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236e2233'/%3E%3Cpath d='M32 49S14 38.5 14 25.5A9.5 9.5 0 0 1 32 21a9.5 9.5 0 0 1 18 4.5C50 38.5 32 49 32 49Z' fill='%23f6c9b8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-grain" aria-hidden="true"></div>
+
+  <!-- ============ TOP BAR ============ -->
+  <header class="topbar">
+    <div class="brand" aria-label="Xúc Xắc Yêu Thương">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 56 56">
+          <rect x="7" y="16" width="30" height="30" rx="9" fill="#f1c9bf" transform="rotate(-11 22 31)"/>
+          <circle cx="17" cy="28" r="2" fill="#7c2b3d"/><circle cx="25" cy="36" r="2" fill="#7c2b3d"/><circle cx="19" cy="39" r="2" fill="#7c2b3d"/>
+          <rect x="22" y="8" width="28" height="28" rx="8.5" fill="#fff8ee" stroke="#7c2b3d" stroke-width="2" transform="rotate(8 36 22)"/>
+          <circle cx="32" cy="17" r="2" fill="#7c2b3d"/><circle cx="42" cy="20" r="2" fill="#7c2b3d"/><circle cx="36" cy="27" r="2" fill="#7c2b3d"/>
+        </svg>
+      </span>
+      <span class="brand__text">
+        <span class="brand__name">Xúc Xắc <em>Yêu Thương</em></span>
+        <span class="brand__tag">Board game cho hai người</span>
+      </span>
+    </div>
+    <nav class="top-actions" aria-label="Điều khiển trò chơi">
+      <button class="btn-soft" id="rulesBtn" type="button" aria-label="Xem luật chơi">
+        <span class="ico" data-ico="book"></span><span class="btn-soft__label">Luật chơi</span>
+      </button>
+      <button class="btn-soft btn-icon" id="soundBtn" type="button" aria-label="Tắt âm thanh" aria-pressed="true" title="Bật/tắt âm thanh">
+        <span class="ico" id="soundIco" data-ico="volume"></span>
+      </button>
+      <button class="btn-soft" id="newGameBtn" type="button" aria-label="Bắt đầu ván mới">
+        <span class="ico" data-ico="refresh"></span><span class="btn-soft__label">Ván mới</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- ============ GAME ============ -->
+  <main class="game-layout" id="gameLayout">
+    <section class="board-zone" aria-label="Bàn chơi">
+      <div class="board-shell">
+        <div class="board" id="board">
+          <!-- tiles + hub injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <aside class="sidebar" aria-label="Bảng điểm và nhật ký">
+      <div class="score-head">
+        <div>
+          <span class="eyebrow">Bảng điểm tình yêu</span>
+          <h2>Hôm nay ai ngọt hơn?</h2>
+        </div>
+        <div class="target-chip" title="Mục tiêu điểm ngọt để giành chiến thắng">
+          <span>Mục tiêu</span><b><span id="targetChip">25</span> <i>♥</i></b>
+        </div>
+      </div>
+
+      <div class="players" id="players">
+        <article class="player-card" id="pc0" style="--pc:#c1474f;--pc-soft:#f7dfdc">
+          <div class="pc-top">
+            <div class="avatar" id="avatar0">A</div>
+            <div class="pc-info">
+              <span class="pc-status" id="status0"><i class="dot"></i><span>Đang tới lượt</span></span>
+              <h3 id="name0">Anh</h3>
+            </div>
+            <div class="pc-score"><strong id="score0">0</strong><span class="heart">♥</span></div>
+          </div>
+          <div class="pc-bar"><i id="bar0"></i></div>
+          <div class="pc-meta"><span id="pts0">0 / 25 điểm ngọt</span><span id="done0">0 lá hoàn thành</span></div>
+        </article>
+
+        <article class="player-card" id="pc1" style="--pc:#27766a;--pc-soft:#dcebe6">
+          <div class="pc-top">
+            <div class="avatar" id="avatar1">E</div>
+            <div class="pc-info">
+              <span class="pc-status" id="status1"><i class="dot"></i><span>Đang chờ lượt</span></span>
+              <h3 id="name1">Em</h3>
+            </div>
+            <div class="pc-score"><strong id="score1">0</strong><span class="heart">♥</span></div>
+          </div>
+          <div class="pc-bar"><i id="bar1"></i></div>
+          <div class="pc-meta"><span id="pts1">0 / 25 điểm ngọt</span><span id="done1">0 lá hoàn thành</span></div>
+        </article>
+      </div>
+
+      <section class="log-card" aria-label="Nhật ký hành trình">
+        <div class="log-card__head">
+          <h3><span class="ico" data-ico="history"></span> Nhật ký yêu thương</h3>
+          <span class="log-count" id="logCount">0</span>
+        </div>
+        <ol class="log-list" id="logList" aria-live="polite"></ol>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="site-foot">
+    <span>Made for two · Chơi vui, thương thật ♥</span>
+    <button class="link-btn" id="footRulesBtn" type="button">Cách chơi</button>
+  </footer>
+
+  <!-- ============ SETUP OVERLAY ============ -->
+  <div class="overlay overlay--setup" id="setupOverlay" role="dialog" aria-modal="true" aria-labelledby="setupTitle">
+    <div class="setup-card">
+      <button class="overlay-close setup-close" id="setupCloseBtn" type="button" aria-label="Đóng, quay lại ván đang chơi" hidden><span class="ico" data-ico="x"></span></button>
+      <div class="setup-art">
+        <div class="setup-art__glow" aria-hidden="true"></div>
+        <svg class="setup-art__watermark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+        <span class="art-badge"><span class="art-badge__dot"></span> Date night · Board game cho hai người</span>
+        <h1 class="setup-art__title">Gieo xúc xắc,<br><span class="script">thương nhau</span><br>thật nhiều.</h1>
+        <p class="setup-art__desc">Một vòng quanh tổ ấm với 20 ô, những thử thách ngọt ngào và vài tiếng cười — chỉ dành riêng cho hai người.</p>
+        <div class="hero-illo" aria-hidden="true">
+          <svg class="hero-illo__trail" viewBox="0 0 360 190" preserveAspectRatio="none">
+            <path d="M18 145C70 45 132 176 186 96S302 36 346 118" fill="none" stroke="#f1c9b0" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 10"/>
+            <path d="M262 28c5.5-9 18-4 18 6 0 10-18 21-18 21s-18-11-18-21c0-10 12.5-15 18-6Z" fill="#ef7d8a" transform="rotate(12 262 43)"/>
+            <circle cx="84" cy="34" r="5" fill="#f5c97f"/><circle cx="324" cy="162" r="4" fill="#f5c97f"/><circle cx="34" cy="74" r="3" fill="#f1c9b0" opacity=".7"/>
+          </svg>
+          <div class="die hero-die hero-die--1" data-value="5"></div>
+          <div class="die hero-die hero-die--2" data-value="3"></div>
+          <span class="hero-illo__spark hero-illo__spark--a">✦</span>
+          <span class="hero-illo__spark hero-illo__spark--b">✦</span>
+        </div>
+        <div class="setup-art__foot">
+          <span><b>20</b> ô thử thách</span><i></i><span><b>70+</b> lá bài</span><i></i><span><b>2</b> người chơi</span>
+        </div>
+      </div>
+
+      <div class="setup-form-wrap">
+        <span class="kicker">Bắt đầu ván mới</span>
+        <h2 id="setupTitle">Hôm nay mình chơi gì?</h2>
+        <p class="setup-lead">Đặt tên cho hai người chơi và chọn độ dài hành trình. Mọi thứ khác cứ để xúc xắc quyết định nhé.</p>
+
+        <form id="setupForm" novalidate autocomplete="off">
+          <div class="name-grid">
+            <label class="name-field" for="nameInput0" style="--pc:#c1474f;--pc-soft:#f7dfdc">
+              <span class="name-field__label"><i></i> Người chơi 1 <em>· đi trước</em></span>
+              <span class="name-field__box">
+                <span class="name-token" id="nameToken0">A</span>
+                <input id="nameInput0" name="p1" type="text" maxlength="16" value="Anh" placeholder="Tên người chơi 1" aria-label="Tên người chơi 1" spellcheck="false">
+              </span>
+            </label>
+            <label class="name-field" for="nameInput1" style="--pc:#27766a;--pc-soft:#dcebe6">
+              <span class="name-field__label"><i></i> Người chơi 2 <em>· đi sau</em></span>
+              <span class="name-field__box">
+                <span class="name-token" id="nameToken1">E</span>
+                <input id="nameInput1" name="p2" type="text" maxlength="16" value="Em" placeholder="Tên người chơi 2" aria-label="Tên người chơi 2" spellcheck="false">
+              </span>
+            </label>
+          </div>
+
+          <fieldset class="target-field">
+            <legend>Độ dài hành trình</legend>
+            <div class="target-options" id="targetOptions">
+              <label class="target-opt">
+                <input type="radio" name="target" value="15">
+                <span class="target-opt__box"><b>15 <i>♥</i></b><strong>Ngọt ngào</strong><small>~ 10 phút</small></span>
+              </label>
+              <label class="target-opt">
+                <input type="radio" name="target" value="25" checked>
+                <span class="target-opt__box"><b>25 <i>♥</i></b><strong>Nồng nàn</strong><small>~ 15 phút</small></span>
+              </label>
+              <label class="target-opt">
+                <input type="radio" name="target" value="35">
+                <span class="target-opt__box"><b>35 <i>♥</i></b><strong>Bền lâu</strong><small>~ 20 phút</small></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <button class="btn-primary btn-start" id="startBtn" type="submit">
+            <span class="btn-start__ico ico" data-ico="dice"></span>
+            <span>Bắt đầu hành trình</span>
+            <span class="btn-start__arrow ico" data-ico="arrowRight"></span>
+          </button>
+        </form>
+
+        <p class="setup-note"><span class="ico" data-ico="heart"></span> Không cần đăng ký · Tiến trình được lưu ngay trên máy bạn</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ CARD OVERLAY ============ -->
+  <div class="overlay overlay--card" id="cardOverlay" role="dialog" aria-modal="true" aria-labelledby="cardTitle" hidden>
+    <div class="card-modal" id="cardModal"></div>
+  </div>
+
+  <!-- ============ WISH OVERLAY ============ -->
+  <div class="overlay overlay--wish" id="wishOverlay" role="dialog" aria-modal="true" aria-labelledby="wishTitle" hidden>
+    <div class="wish-modal" id="wishModal"></div>
+  </div>
+
+  <!-- ============ RULES OVERLAY ============ -->
+  <div class="overlay overlay--rules" id="rulesOverlay" role="dialog" aria-modal="true" aria-labelledby="rulesTitle" hidden>
+    <div class="rules-modal">
+      <button class="overlay-close" id="rulesCloseBtn" type="button" aria-label="Đóng luật chơi"><span class="ico" data-ico="x"></span></button>
+      <span class="kicker">Sổ tay nhỏ</span>
+      <h2 id="rulesTitle">Cách chơi <em>Xúc Xắc Yêu Thương</em></h2>
+      <div class="rules-scroll">
+        <section class="rule-block">
+          <h3><span>1</span> Mục tiêu</h3>
+          <p>Hai người thay phiên nhau tung hai xúc xắc và đi vòng quanh bàn cờ 20 ô. Ai chạm mốc <b>điểm ngọt</b> đã chọn trước tiên sẽ thắng — nhưng quan trọng nhất vẫn là cùng nhau hoàn thành thật nhiều điều dễ thương.</p>
+        </section>
+        <section class="rule-block">
+          <h3><span>2</span> Một lượt chơi</h3>
+          <ol>
+            <li>Tung 2 xúc xắc, di chuyển quân của bạn theo tổng nút.</li>
+            <li>Dừng ở ô nào, mở lá bài của ô đó. Làm theo yêu cầu rồi bấm <b>“Xong rồi!”</b> để nhận điểm in trên lá bài.</li>
+            <li>Chưa thoải mái? Bấm <b>“Bỏ qua”</b> — không bị trừ điểm, chỉ nhường lượt cho người kia.</li>
+            <li>Mỗi lần đi qua hoặc dừng ở ô <b>Về Nhà</b>, bạn nhận thêm <b>+1 ♥</b>.</li>
+            <li>Tung ra <b>xúc xắc đôi</b> (hai mặt giống nhau): được tung thêm một lần nữa!</li>
+          </ol>
+        </section>
+        <section class="rule-block">
+          <h3><span>3</span> Ai làm gì?</h3>
+          <div class="rules-legend" id="rulesLegend"><!-- injected --></div>
+        </section>
+        <section class="rule-block rule-block--soft">
+          <h3><span>♥</span> Tinh thần chơi</h3>
+          <p>Đây là trò chơi của sự tôn trọng và tiếng cười. Không ai phải làm điều mình không thoải mái — hãy nói “bỏ qua” thật dễ dàng, và luôn trân trọng giới hạn của nhau. Chúc hai bạn có một buổi hẹn thật đáng nhớ!</p>
+        </section>
+      </div>
+      <button class="btn-primary btn-rules-ok" id="rulesOkBtn" type="button">Đã hiểu, chơi tiếp!</button>
+    </div>
+  </div>
+
+  <!-- ============ WINNER OVERLAY ============ -->
+  <div class="overlay overlay--winner" id="winnerOverlay" role="dialog" aria-modal="true" aria-labelledby="winnerTitle" hidden>
+    <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+    <div class="winner-modal" id="winnerModal"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+
+  <script src="js/cards.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
